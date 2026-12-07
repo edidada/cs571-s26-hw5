@@ -29,7 +29,7 @@ jobs:
           mkdir -p output/playwright
       - name: Browser flow with explicit API fixture
         run: |
-          python -m http.server 8765 --directory dist > output/playwright/server.log 2>&1 &
+          npm run preview -- --host 127.0.0.1 --port 8765 > output/playwright/server.log 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
           for attempt in {1..30}; do
