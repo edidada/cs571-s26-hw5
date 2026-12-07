@@ -32,6 +32,7 @@ async (page) => {
   assert(await card('Smokey').locator('.carousel').count()===0,'collapsed restores one image');
   await card('Pepper').getByRole('button',{name:'show more',exact:true}).click();
   assert(!(await card('Pepper').innerText()).includes('undefined'),'missing description omitted');
+  await page.locator('.card img').evaluateAll(images => Promise.all(images.map(image => image.decode())));
   await page.screenshot({path:'output/playwright/available.png',fullPage:true});
   await card('Smokey').getByRole('button',{name:'save',exact:true}).click();
   assert(await page.evaluate(()=>window.__alerts.pop())==='Smokey has been added to your basket!','save alert');
@@ -60,6 +61,7 @@ async (page) => {
   assert(await page.getByRole('heading',{name:'Smokey',exact:true}).count()===0,'adoption persists after reload');
   assert(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('savedCatIds')).join())==='cat-b','saved session IDs');
   assert(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('adoptedCatIds')).join())==='cat-a','adopted session IDs');
+  await page.locator('.card img').evaluateAll(images => Promise.all(images.map(image => image.decode())));
   await page.screenshot({path:'output/playwright/basket.png',fullPage:true});
   await page.evaluate(()=>window.history.pushState({},'', '/bogus'));
   await page.reload();
